@@ -1,0 +1,44 @@
+# defaults
+defaults:
+  - pre_transform: knn_4
+  - _self_
+
+verbose: 2
+n_threads: 5
+
+# ROOT file settings
+root_folder_path: /hepstore/nfost94/processed_sims
+root_file_names:
+  - iso_e_cylinder_100-1000_1mil_FQ.root
+
+# How many events to store per file (null = all events)
+nb_datapoints: 100000
+root_processing:
+  entry_offset: 0
+
+# Root tree and keys to read
+root_to_h5:
+  tree_name: pure_root_tree
+
+  # Node features (x)
+  train_keys: ['time','charge','hitx','hity','hitz']
+
+  # Labels (y)
+  label_keys: ['trigger_time','vertex']
+
+  # Optional node positions for edge creation
+  pos_keys: ['hitx','hity','hitz']
+
+# Output HDF5/Zarr
+save:
+  hdf5_path: /hepstore/nfost94/hdf5/testcomp2.h5 ##PE_knn5_4Dvertex.h5
+
+# WandB (optional)
+# wandb:
+#   entity: erwanlbv
+#   project: database
+
+# tags:
+#   - debug
+
+# notes: "Vérification de reprise du code"

@@ -1,0 +1,38 @@
+# defaults
+defaults:
+  - pre_transform: knn_4
+  - _self_
+
+verbose: 2
+n_threads: 5
+
+# ROOT file settings
+root_folder_path: /hepstore/nfost94/processed_sims
+root_file_names:
+  - iso_e_cylinder_100-1000_1mil_FQ.root
+
+# How many events to store per file (null = all events)
+nb_datapoints: 100000
+root_processing:
+  entry_offset: 0
+
+# Root tree and keys to read
+root_to_h5:
+  fixed_graph: True  # set true to use FixedGraphWriter
+
+  # Non-fixed (original) writer settings
+  tree_name: pure_root_tree
+  train_keys: ['time','charge','hitx','hity','hitz']
+  label_keys: ['trigger_time','vertex']
+  pos_keys: ['hitx','hity','hitz']
+
+  
+  time_key: time
+  charge_key: charge
+  pmtid_key: tubeIds
+  graph_edge_path: /user/nfost94/HKSim/CAVERNS/RootToH5Graph/src/graph_edges.npz
+  geom_path: /user/nfost94/HKSim/CAVERNS/RootToH5Graph/src/geometry.npz
+
+# Output HDF5/Zarr
+save:
+  hdf5_path: /hepstore/nfost94/hdf5/fixed.h5

@@ -1,0 +1,36 @@
+#processed file issued from the running of main.py
+processed/
+nohup.out
+#pycache
+src/__pycache__
+outputs/
+nohup.out
+
+*.log
+*.yaml
+
+
+### Tout plein de trucs de watchmal qui servent à r pour nous mais faut garder la compatibilité 
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+# config files
+*.yaml
+
+# Personnal config files
+custom_configs/*
+
+
+# archived files
+archive/*
+
+
+# cluster logs
+*.log
+
+
+# wandb logs
+wandb/
+
+# debug files
+playground/*

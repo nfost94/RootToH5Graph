@@ -1,0 +1,32 @@
+defaults:
+  #- pre_transform: knn_4 ##radius ##knn_fancy
+  - _self_
+
+verbose: 2
+n_threads: 5
+
+# ROOT file settings
+root_folder_path: /scratch/nfost94/processed_sims/  #/hepstore/nfost94/processed_sims
+root_file_names:
+  - iso_e_0-2000_nocut_full.root 
+
+
+# How many events to store per file (null = all events)
+nb_datapoints: 5500000
+entry_offset: 0
+
+
+root_to_h5:
+  tree_name: pure_root_tree
+
+  # Node features (x)
+  train_keys: ['time','charge','hitx','hity','hitz']
+
+  label_keys: ['energy','trigger_time','vertex','particleDir']
+
+  # Optional node positions for edge creation
+  pos_keys: ['hitx','hity','hitz']
+
+  # Output HDF5
+save:
+  hdf5_path: /data/nfost94/hdf5/5mil_electrons.h5 ##PE_knn5_4Dvertex.h5

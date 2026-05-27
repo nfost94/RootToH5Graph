@@ -1,0 +1,74 @@
+
+defaults:
+  - pre_transform: knn_4
+  - _self_
+
+verbose: 2
+n_threads: 2
+
+# Variables to manage the root file
+root_folder_path: /home/amaterasu/work/hkfd_analysis/wcsim12.20_corrTrig_study
+
+# you can put multiple .root files here. 
+root_file_names:
+  - e-/500MeV/uncomplete_e-_extra_data_cutted.root
+
+# How many events to store (starting from event 0)
+# for EACH .root file. (null means all the events)
+nb_datapoints: null
+
+in_memory_dataset:
+
+  verbose: 1
+
+  # Where to save the dataset containing the graphs
+  graph_folder_path: /home/amaterasu/work/RootToGraph/playground/knn_test
+  load_after_process: True
+
+  graph_file_names:
+    - data.pt           # will contain the graphs
+    - data_pos.pt       # will contain the .pos argument of the graphs
+    - data_meta.pt      # can contains meta data you want to save for later (plots..)
+
+root_to_graph:
+  verbose: 1
+
+  tree_name: 'pure_root_tree' # input tree name, depending on wcsimroot_to_root
+
+  train_data_info:
+    keys : ['charge', 'hitx']
+
+  label_data_info:
+    keys : ['eventType', 'energy']
+    # keys : ['vertex']
+
+  edge_data_info:
+    keys : ['time', 'hitx', 'hity', 'hitz', 'charge']
+
+  meta_data_info:
+    keys: ['towall', 'dwall', "hitx", 'hity', 'hitz', 'vertex']
+
+  # If saving train & label data already normalized in data.pt (keep false if you want to it in NeuNet_Software)
+  save_as_normalize: False 
+
+  normalization_info: # not used, for future
+    save_path: 'normalization_params.pt' 
+  
+  # min, max, log_norm (if used)
+  normalization_bounds: 
+    time: [550.0, 1900.0, False]
+    charge: [0.01, 1000.0, True]
+    hitx: [-3242.96, 3242.96, False]
+    hity: [-3242.96, 3242.96, False]
+    hitz: [-3296.47, 3296.47, False]
+
+
+# wandb management goes here
+#wandb:
+  #entity: erwanlbv
+  #project: database
+
+ #tags: 
+    #- debug
+    
+  #notes: "Vérification de reprise du code"d 

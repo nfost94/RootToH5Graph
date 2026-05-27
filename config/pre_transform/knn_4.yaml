@@ -1,0 +1,7 @@
+
+_target_: torch_geometric.transforms.Compose
+
+transforms:
+  - _target_: torch_geometric.transforms.KNNGraph
+    k: 5
+    num_workers: 10
